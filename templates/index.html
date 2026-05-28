@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>SmartStudy AI</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href=
+"https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<h2>🤖SmartStudy</h2>
+
+<p>AI Study Assistant</p>
+
+</div>
+
+<ul>
+
+<li onclick="newChat()">
+
+➕ New Chat
+
+</li>
+
+<li class="active">
+
+💬 Chat
+
+</li>
+
+<li onclick="document.getElementById('pdfFile').click()">
+
+📤 Upload Notes
+
+</li>
+
+<li onclick="generateQuiz()">
+
+❓ Quiz
+
+</li>
+
+<li onclick="generateSummary()">
+
+📄 Summary
+
+</li>
+
+<li onclick="showHistory()">
+
+🕘 History
+
+</li>
+
+<li onclick="openSettings()">
+
+⚙ Settings
+
+</li>
+
+</ul>
+
+
+<div class="stats">
+
+<h4>Your Progress</h4>
+
+<div class="stat">
+
+<span id="pdfCount">0</span>
+
+PDFs Uploaded
+
+</div>
+
+<div class="stat">
+
+<span id="quizCount">0</span>
+
+Quizzes Generated
+
+</div>
+
+<div class="stat">
+
+<span id="questionCount">0</span>
+
+Questions Asked
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="header">
+
+<div>
+
+<h1>
+
+👋 Hello, Student!
+
+</h1>
+
+<p>
+
+How can I help you today?
+
+</p>
+
+</div>
+
+<div class="time-card">
+
+<h3 id="dateText">
+
+Today
+
+</h3>
+
+<span id="timeText">
+
+Loading...
+
+</span>
+
+</div>
+
+</div>
+
+
+<!-- Upload -->
+
+<div class="upload-card">
+
+<div class="pdf-box">
+
+<input
+type="file"
+id="pdfFile">
+
+</div>
+
+<button onclick="uploadPDF()">
+
+Upload PDF
+
+</button>
+
+<button
+class="green"
+onclick="generateSummary()">
+
+Summary
+
+</button>
+
+<button
+class="orange"
+onclick="generateQuiz()">
+
+Quiz
+
+</button>
+
+</div>
+
+
+<!-- Chat -->
+
+<div
+class="chat-area"
+id="chatBox">
+
+<div class="bot-row">
+
+<div class="avatar">
+
+🤖
+
+</div>
+
+<div class="bot">
+
+Hello 👋 Upload notes and ask me anything.
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Input -->
+
+<div class="input-section">
+
+<input
+
+id="question"
+
+type="text"
+
+placeholder="Ask anything from your notes...">
+
+<button
+onclick="sendQuestion()">
+
+➤
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SETTINGS PANEL -->
+
+<div
+id="settingsPanel"
+class="settings-panel">
+
+<h2>
+
+⚙ Settings
+
+</h2>
+
+<button onclick="toggleDarkMode()">
+
+🌙 Toggle Dark Mode
+
+</button>
+
+<button onclick="newChat()">
+
+🗑 Clear Chat
+
+</button>
+
+<button onclick="closeSettings()">
+
+❌ Close
+
+</button>
+
+<p>
+
+SmartStudy AI v1.0
+
+</p>
+
+</div>
+
+
+<script src="{{ url_for(
+'static',
+filename='script.js'
+) }}"></script>
+
+</body>
+
+</html>
