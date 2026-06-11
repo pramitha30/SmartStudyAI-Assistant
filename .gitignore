@@ -3,4 +3,3 @@ __pycache__/
 *.pyc
 static/uploads/
 database/chat_history.db
-.faiss/
