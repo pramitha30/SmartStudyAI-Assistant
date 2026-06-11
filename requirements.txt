@@ -2,5 +2,3 @@ Flask
 gunicorn
 numpy
 pypdf
-sentence-transformers
-scikit-learn
